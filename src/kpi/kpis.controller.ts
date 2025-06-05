@@ -4,7 +4,7 @@ import { Kpi } from './kpi.entity';
 import { AuthGuard } from 'src/auth/guards/auth.guard';
 import { CreateKpiDto } from './create-kpi.dto';
 
-@UseGuards(AuthGuard)
+//@UseGuards(AuthGuard)
 @Controller('cobots')
 export class KpisController {
   constructor(private readonly kpisService: KpisService) {}
