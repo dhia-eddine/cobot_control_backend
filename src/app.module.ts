@@ -8,6 +8,7 @@ import { ConfigModule } from '@nestjs/config';
 import { CobotsModule } from './cobots/cobots.module';
 import { TrajectoriesModule } from './trajectories/trajectories.module';
 import { KpiModule } from './kpi/kpis.module';
+import { GlueModule } from './glue/glue.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -28,6 +29,7 @@ import { KpiModule } from './kpi/kpis.module';
     CobotsModule,
     TrajectoriesModule,
     KpiModule,
+    GlueModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -3,4 +3,5 @@ export class CreateKpiDto {
   endDate: Date;
   sprayingTime?: number;
   quantityGlueUsed?: number;
+  glueColor?: string;
 }

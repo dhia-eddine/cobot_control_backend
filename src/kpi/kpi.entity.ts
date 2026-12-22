@@ -30,6 +30,10 @@ export class Kpi {
   @Column('float', { nullable: true })
   quantityGlueUsed: number | null;
 
+  /** Hex colour of the glue; null for plain moves and jobs recorded before colours were tracked. */
+  @Column({ type: 'varchar', nullable: true })
+  glueColor: string | null;
+
   @CreateDateColumn()
   createdAt: Date;
 }

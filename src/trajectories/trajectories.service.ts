@@ -31,6 +31,7 @@ export class TrajectoriesService {
 
     const trajectory = this.trajectoryRepository.create({
       ...createTrajectoryDto,
+      updatedAt: new Date(),
       cobot,
     });
 
@@ -49,6 +50,7 @@ export class TrajectoriesService {
     }
     return this.trajectoryRepository.find({
       where: { cobot: { reference: cobotReference } },
+      order: { id: 'ASC' }, // updated rows would otherwise move around
     });
   }
 
@@ -73,7 +75,7 @@ export class TrajectoriesService {
       throw new NotFoundException(`Trajectory with ID ${id} not found`);
     }
 
-    Object.assign(trajectory, updateTrajectoryDto);
+    Object.assign(trajectory, updateTrajectoryDto, { updatedAt: new Date() });
 
     return this.trajectoryRepository.save(trajectory);
   }

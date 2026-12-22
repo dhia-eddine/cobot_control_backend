@@ -84,7 +84,12 @@ export class CobotsService {
   }
 
   async resetStatuses(): Promise<void> {
-    await this.cobotRepository.update({}, { status: 'stopped' });
+    // Repository.update({}) is rejected by TypeORM ("Empty criteria"); update all rows explicitly.
+    await this.cobotRepository
+      .createQueryBuilder()
+      .update()
+      .set({ status: 'stopped' })
+      .execute();
   }
 
   async onApplicationBootstrap() {

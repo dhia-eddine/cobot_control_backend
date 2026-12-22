@@ -2,6 +2,8 @@ import {
   Injectable,
   NotFoundException,
   BadRequestException,
+  Logger,
+  OnApplicationBootstrap,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -10,10 +12,40 @@ import { AuthCredentialsDto } from '../auth/dto/auth-credentials.dto';
 import * as bcrypt from 'bcrypt';
 
 @Injectable()
-export class UsersService {
+export class UsersService implements OnApplicationBootstrap {
+  private readonly logger = new Logger(UsersService.name);
+
   constructor(
     @InjectRepository(User) private readonly userRepository: Repository<User>,
   ) {}
+
+  /**
+   * Creates a default admin account on startup when the database has no admin yet,
+   * using DEFAULT_ADMIN_EMAIL / DEFAULT_ADMIN_PASSWORD from .env.
+   */
+  async onApplicationBootstrap(): Promise<void> {
+    const email = process.env.DEFAULT_ADMIN_EMAIL;
+    const password = process.env.DEFAULT_ADMIN_PASSWORD;
+    if (!email || !password) return;
+
+    const adminExists = await this.userRepository.exists({
+      where: { role: UserRole.ADMIN },
+    });
+    if (adminExists) return;
+
+    try {
+      await this.createUser(
+        { name: process.env.DEFAULT_ADMIN_NAME || 'Admin', email, password },
+        UserRole.ADMIN,
+      );
+      this.logger.log(`Default admin account created: ${email}`);
+    } catch (error) {
+      // Another instance created it at the same moment (unique email) or it already exists.
+      this.logger.warn(
+        `Default admin not created: ${(error as Error).message}`,
+      );
+    }
+  }
 
   async createUser(
     authCredentialsDto: AuthCredentialsDto,

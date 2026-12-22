@@ -2,6 +2,8 @@ import {
   IsNotEmpty,
   IsString,
   IsArray,
+  IsObject,
+  IsOptional,
   ArrayMinSize,
   ValidateNested,
 } from 'class-validator';
@@ -37,4 +39,8 @@ export class CreateTrajectoryDto {
   @ValidateNested({ each: true })
   @Type(() => ConfigurationDto)
   configuration: ConfigurationDto[];
+
+  @IsOptional()
+  @IsObject()
+  paint?: Record<string, unknown> | null;
 }

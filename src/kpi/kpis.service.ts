@@ -40,6 +40,7 @@ export class KpisService {
           ? createKpiDto.sprayingTime
           : null,
       quantityGlueUsed: createKpiDto.quantityGlueUsed ?? null,
+      glueColor: createKpiDto.glueColor ?? null,
     });
 
     return this.kpiRepository.save(newKpi);
