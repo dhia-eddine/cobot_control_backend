@@ -19,6 +19,14 @@ export class Trajectory {
     yaw: number;
   }[];
 
+  /** Paint job (part, spray gun, strokes, gun on/off per waypoint); null for plain moves. */
+  @Column('jsonb', { nullable: true })
+  paint: Record<string, unknown> | null;
+
+  /** Set by the service on every save; null for trajectories saved before this existed. */
+  @Column('timestamptz', { nullable: true })
+  updatedAt: Date | null;
+
   @ManyToOne(() => Cobot, (cobot) => cobot.trajectories, {
     onDelete: 'CASCADE',
   })
